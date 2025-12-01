@@ -1,0 +1,16 @@
+#include <iostream>
+using namespace std;
+
+struct CNode {
+    int data;
+    CNode* next;
+};
+
+void printCircular(CNode* head){
+    CNode* temp = head;
+    do{
+        cout<<temp->data<<" ";
+        temp=temp->next;
+    }while(temp!=head);
+    cout<<head->data<<endl;  
+}

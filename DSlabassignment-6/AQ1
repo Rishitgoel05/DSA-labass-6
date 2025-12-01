@@ -1,0 +1,184 @@
+#include <iostream>
+using namespace std;
+
+
+struct DNode {
+    int data;
+    DNode *prev, *next;
+};
+
+DNode* dHead = NULL;
+
+void dInsertFirst(int x){
+    DNode* n = new DNode{x,NULL,NULL};
+    if(dHead==NULL){
+        dHead = n;
+        return;
+    }
+    n->next = dHead;
+    dHead->prev = n;
+    dHead = n;
+}
+
+void dInsertLast(int x){
+    DNode* n = new DNode{x,NULL,NULL};
+    if(dHead==NULL){
+        dHead = n;
+        return;
+    }
+    DNode* temp = dHead;
+    while(temp->next) temp=temp->next;
+    temp->next=n;
+    n->prev=temp;
+}
+
+void dInsertAfter(int key, int x){
+    DNode* temp=dHead;
+    while(temp && temp->data!=key) temp=temp->next;
+    if(!temp){ cout<<"Key not found\n"; return; }
+
+    DNode* n=new DNode{x,temp,temp->next};
+    if(temp->next) temp->next->prev=n;
+    temp->next=n;
+}
+
+void dDelete(int key){
+    if(!dHead) return;
+
+    DNode* temp=dHead;
+    while(temp && temp->data!=key) temp=temp->next;
+    if(!temp){ cout<<"Not found\n";return;}
+
+    if(temp==dHead) dHead=dHead->next;
+    if(temp->next) temp->next->prev=temp->prev;
+    if(temp->prev) temp->prev->next=temp->next;
+
+    delete temp;
+}
+
+void dSearch(int key){
+    DNode* temp=dHead;
+    while(temp){
+        if(temp->data==key){
+            cout<<"Found\n";
+            return;
+        }
+        temp=temp->next;
+    }
+    cout<<"Not found\n";
+}
+
+void dDisplay(){
+    DNode* temp=dHead;
+    while(temp){
+        cout<<temp->data<<" ";
+        temp=temp->next;
+    }
+    cout<<endl;
+}
+
+struct CNode{
+    int data;
+    CNode* next;
+};
+
+CNode* cHead=NULL;
+
+void cInsertLast(int x){
+    CNode* n=new CNode{x,NULL};
+    if(cHead==NULL){
+        cHead=n;
+        n->next=n;
+        return;
+    }
+    CNode* temp=cHead;
+    while(temp->next!=cHead) temp=temp->next;
+    temp->next=n;
+    n->next=cHead;
+}
+
+void cInsertFirst(int x){
+    CNode* n=new CNode{x,NULL};
+    if(!cHead){
+        cHead=n;
+        n->next=n;
+        return;
+    }
+    CNode* temp=cHead;
+    while(temp->next!=cHead) temp=temp->next;
+    temp->next=n;
+    n->next=cHead;
+    cHead=n;
+}
+
+void cDelete(int key){
+    if(!cHead) return;
+    CNode *temp=cHead,*prev=NULL;
+
+    while(temp->data!=key){
+        if(temp->next==cHead){
+            cout<<"Not found\n"; return;
+        }
+        prev=temp;
+        temp=temp->next;
+    }
+
+    if(temp==cHead){
+        prev=cHead;
+        while(prev->next!=cHead) prev=prev->next;
+        cHead=temp->next;
+        prev->next=cHead;
+    }
+    else prev->next=temp->next;
+
+    delete temp;
+}
+
+void cSearch(int key){
+    if(!cHead){ cout<<"Not found\n"; return; }
+
+    CNode* temp=cHead;
+    do{
+        if(temp->data==key){
+            cout<<"Found\n";return;
+        }
+        temp=temp->next;
+    }while(temp!=cHead);
+
+    cout<<"Not found\n";
+}
+
+void cDisplay(){
+    if(!cHead) return;
+    CNode* temp=cHead;
+    do{
+        cout<<temp->data<<" ";
+        temp=temp->next;
+    }while(temp!=cHead);
+    cout<<endl;
+}
+
+
+int main(){
+    int choice, x, key;
+    while(true){
+        cout<<"\n1. Insert in DLL\n2. Delete in DLL\n3. Search in DLL\n4. Display DLL";
+        cout<<"\n5. Insert in CLL\n6. Delete in CLL\n7. Search in CLL\n8. Display CLL";
+        cout<<"\n9. Exit\nEnter choice: ";
+        cin>>choice;
+
+        switch(choice){
+            case 1: cout<<"Enter value: ";cin>>x;dInsertLast(x);break;
+            case 2: cout<<"Enter key: ";cin>>key;dDelete(key);break;
+            case 3: cout<<"Enter key: ";cin>>key;dSearch(key);break;
+            case 4: dDisplay();break;
+
+            case 5: cout<<"Enter value: ";cin>>x;cInsertLast(x);break;
+            case 6: cout<<"Enter key: ";cin>>key;cDelete(key);break;
+            case 7: cout<<"Enter key: ";cin>>key;cSearch(key);break;
+            case 8: cDisplay();break;
+
+            case 9: return 0;
+        }
+    }
+}

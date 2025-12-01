@@ -1,0 +1,35 @@
+#include <iostream>
+using namespace std;
+
+struct DNode {
+    int data;
+    DNode *prev, *next;
+};
+DNode* dHead = NULL;
+
+struct CNode {
+    int data;
+    CNode* next;
+}; 
+CNode* cHead = NULL;
+
+int sizeDLL(){
+    int count=0;
+    DNode* temp=dHead;
+    while(temp){
+        count++;
+        temp=temp->next;
+    }
+    return count;
+}
+
+int sizeCLL(){
+    if(!cHead) return 0;
+    int count=0;
+    CNode* temp=cHead;
+    do{
+        count++;
+        temp=temp->next;
+    }while(temp!=cHead);
+    return count;
+}
